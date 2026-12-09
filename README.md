@@ -15,6 +15,7 @@ business-card/
 │   ├── fonts/
 │   │   ├── mulish-latin-700-normal.woff   Mulish, for the name under the downloaded QR
 │   │   └── OFL.txt                        Font license (SIL Open Font License)
+│   ├── logo.svg       Company logo (placeholder until you replace it)
 │   └── picture.png    Your photo (square)
 ├── index.html         The card page
 ├── contact-es.vcf     Spanish contact ("Guardar contacto")
@@ -36,9 +37,11 @@ from `_data/contact.yml` every time you push, so you never edit them by hand.
    (remembered in that browser), and `?lang=es` in the link opens it in Spanish.
 3. **Photo** — put a square image inside `assets/` and set `photo: "picture.png"` (its file name).
    Use `photo: ""` to show your initials instead.
-4. **Map** — in Google Maps open your office → **Share → Copy link**, and paste it in `map_url`.
+4. **Logo** — put the company logo inside `assets/` and set `logo` to its file name
+   (`logo.svg` is a placeholder). It sits in the bottom-right corner of the card; `logo: ""` hides it.
+5. **Map** — in Google Maps open your office → **Share → Copy link**, and paste it in `map_url`.
    The card still shows only city and country, but "View on map" opens that exact spot.
-5. **Color** — change `color` to any dark-enough hex color (white text sits on top of it).
+6. **Color** — change `color` to any dark-enough hex color (white text sits on top of it).
 
 ## 🚀 Deploy
 

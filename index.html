@@ -113,6 +113,10 @@ layout: null
             font-size: clamp(24px, 7.6vw, 32px); line-height: 1.02; }
     .name span { display: block; font-weight: 500; }
     .role { grid-column: 1 / -1; margin: 10px 0 0; font-size: 14px; line-height: 1.35; color: var(--paper-muted); }
+    /* Company logo: bottom-right corner, next to title and company */
+    .has-logo .role { grid-column: 1; }
+    .logo { grid-column: 2; grid-row: 3; align-self: end; justify-self: end; display: block; margin-left: 12px;
+            width: auto; height: 30px; height: clamp(22px, 8cqw, 34px); max-width: 120px; max-width: 36cqw; object-fit: contain; object-position: right bottom; }
     .role b { color: var(--paper-ink); font-weight: 500; }
 
     .back { transform: rotateY(180deg); grid-template-columns: minmax(0, 50%) minmax(0, 1fr); gap: clamp(14px, 4.5vw, 22px); align-items: center; }
@@ -134,7 +138,7 @@ layout: null
     <div class="wrap lift">
       <div class="card3d">
         <div class="flip" id="flip">
-          <section class="face front{% if c.photo != "" and c.photo %} has-photo{% endif %}" aria-label="Card" data-aria-es="Tarjeta" data-aria-en="Card">
+          <section class="face front{% if c.photo != "" and c.photo %} has-photo{% endif %}{% if c.logo != "" and c.logo %} has-logo{% endif %}" aria-label="Card" data-aria-es="Tarjeta" data-aria-en="Card">
             <div class="mono{% if c.photo != "" and c.photo %} photo{% endif %}" aria-hidden="true">
               {%- if c.photo != "" and c.photo -%}
                 <img src="assets/{{ c.photo }}" alt="">
@@ -147,6 +151,9 @@ layout: null
             {%- endif %}
             <h1 class="name">{{ c.first_name | escape }}<span>{{ c.last_name | escape }}</span></h1>
             <p class="role"><span data-es="{{ c.title | escape }}" data-en="{{ title_en | escape }}">{{ title_en | escape }}</span>{% if c.company != "" and c.company %}<br><b>{{ c.company | escape }}</b>{% endif %}</p>
+            {%- if c.logo != "" and c.logo %}
+            <img class="logo" src="assets/{{ c.logo }}" alt="{{ c.company | default: 'Logo' | escape }}">
+            {%- endif %}
           </section>
           <section class="face back" aria-label="QR code" data-aria-es="Código QR" data-aria-en="QR code" aria-hidden="true">
             <div id="qr"></div>
