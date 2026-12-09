@@ -10,6 +10,10 @@ layout: null
 {%- if website != "" -%}{%- unless website contains "://" -%}{%- assign website = "https://" | append: website -%}{%- endunless -%}{%- endif -%}
 {%- assign linkedin = c.linkedin | default: "" -%}
 {%- if linkedin != "" -%}{%- unless linkedin contains "://" -%}{%- assign linkedin = "https://" | append: linkedin -%}{%- endunless -%}{%- endif -%}
+{%- comment -%} Instagram: accepts @user, user or the profile link; shown as @user. {%- endcomment -%}
+{%- assign instagram_user = c.instagram | default: "" | strip | remove: "https://" | remove: "http://" | remove: "www." | remove: "instagram.com/" | remove: "@" | split: "?" | first | split: "/" | first -%}
+{%- assign instagram = "" -%}
+{%- if instagram_user != "" and instagram_user -%}{%- assign instagram = "https://www.instagram.com/" | append: instagram_user | append: "/" -%}{%- endif -%}
 {%- assign github = c.github | default: "" -%}
 {%- if github != "" -%}{%- unless github contains "://" -%}{%- assign github = "https://" | append: github -%}{%- endunless -%}{%- endif -%}
 BEGIN:VCARD
@@ -34,6 +38,10 @@ URL:{{ website }}
 {%- if linkedin != "" %}
 URL;TYPE=LinkedIn:{{ linkedin }}
 X-SOCIALPROFILE;TYPE=linkedin:{{ linkedin }}
+{%- endif %}
+{%- if instagram != "" %}
+URL;TYPE=Instagram:{{ instagram }}
+X-SOCIALPROFILE;TYPE=instagram:{{ instagram }}
 {%- endif %}
 {%- if github != "" %}
 URL;TYPE=GitHub:{{ github }}

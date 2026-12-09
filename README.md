@@ -29,10 +29,11 @@ from `_data/contact.yml` every time you push, so you never edit them by hand.
 ## 🛠️ Setup
 
 1. **Your details** — open `_data/contact.yml` and fill in your name, title, phone, email and links.
-   Leave a field empty (`""`) to hide it.
+   Leave a field empty (`""`) to hide it. Optional fields such as `instagram`, `whatsapp` and `github`
+   only appear on the card when filled in (`instagram` takes `@user`, `user` or the profile link).
 2. **Languages** — base fields are Spanish; `title_en`, `bio_en` and `country_en` are English.
-   Empty `_en` fields fall back to Spanish. The card opens in the language of the visitor's phone,
-   the ES/EN switch changes it, and `?lang=en` or `?lang=es` in the link forces one.
+   Empty `_en` fields fall back to Spanish. The card opens in English; the ES/EN switch changes it
+   (remembered in that browser), and `?lang=es` in the link opens it in Spanish.
 3. **Photo** — put a square image inside `assets/` and set `photo: "picture.png"` (its file name).
    Use `photo: ""` to show your initials instead.
 4. **Map** — in Google Maps open your office → **Share → Copy link**, and paste it in `map_url`.

@@ -14,19 +14,23 @@ layout: null
 {%- if linkedin != "" -%}{%- unless linkedin contains "://" -%}{%- assign linkedin = "https://" | append: linkedin -%}{%- endunless -%}{%- endif -%}
 {%- assign github = c.github | default: "" -%}
 {%- if github != "" -%}{%- unless github contains "://" -%}{%- assign github = "https://" | append: github -%}{%- endunless -%}{%- endif -%}
+{%- comment -%} Instagram: accepts @user, user or the profile link; shown as @user. {%- endcomment -%}
+{%- assign instagram_user = c.instagram | default: "" | strip | remove: "https://" | remove: "http://" | remove: "www." | remove: "instagram.com/" | remove: "@" | split: "?" | first | split: "/" | first -%}
+{%- assign instagram = "" -%}
+{%- if instagram_user != "" and instagram_user -%}{%- assign instagram = "https://www.instagram.com/" | append: instagram_user | append: "/" -%}{%- endif -%}
 {%- comment -%} Map: your Google Maps link if you set one; otherwise a search for the city. {%- endcomment -%}
 {%- assign map_url = c.map_url | default: "" -%}
 {%- if map_url != "" -%}{%- unless map_url contains "://" -%}{%- assign map_url = "https://" | append: map_url -%}{%- endunless -%}
 {%- else -%}{%- assign map_query = c.city | append: ", " | append: c.country | url_encode -%}{%- assign map_url = "https://www.google.com/maps/search/?api=1&query=" | append: map_query -%}{%- endif -%}
 <!DOCTYPE html>
-<html lang="es">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>{{ full_name | escape }}</title>
-  <meta name="description" content="{{ c.title | escape }}{% if c.company != "" and c.company %}, {{ c.company | escape }}{% endif %}">
+  <meta name="description" content="{{ title_en | escape }}{% if c.company != "" and c.company %}, {{ c.company | escape }}{% endif %}">
   <meta property="og:title" content="{{ full_name | escape }}">
-  <meta property="og:description" content="{{ c.title | escape }}{% if c.company != "" and c.company %}, {{ c.company | escape }}{% endif %}">
+  <meta property="og:description" content="{{ title_en | escape }}{% if c.company != "" and c.company %}, {{ c.company | escape }}{% endif %}">
   <meta name="theme-color" content="{{ accent }}">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -122,15 +126,15 @@ layout: null
     <div class="wrap">
       <nav class="lang-switch" aria-label="Idioma / Language">
         <div>
-          <button type="button" data-lang="es" aria-pressed="true" lang="es" title="Español">ES</button>
-          <button type="button" data-lang="en" aria-pressed="false" lang="en" title="English">EN</button>
+          <button type="button" data-lang="es" aria-pressed="false" lang="es" title="Español">ES</button>
+          <button type="button" data-lang="en" aria-pressed="true" lang="en" title="English">EN</button>
         </div>
       </nav>
     </div>
     <div class="wrap lift">
       <div class="card3d">
         <div class="flip" id="flip">
-          <section class="face front{% if c.photo != "" and c.photo %} has-photo{% endif %}" aria-label="Tarjeta" data-aria-es="Tarjeta" data-aria-en="Card">
+          <section class="face front{% if c.photo != "" and c.photo %} has-photo{% endif %}" aria-label="Card" data-aria-es="Tarjeta" data-aria-en="Card">
             <div class="mono{% if c.photo != "" and c.photo %} photo{% endif %}" aria-hidden="true">
               {%- if c.photo != "" and c.photo -%}
                 <img src="assets/{{ c.photo }}" alt="">
@@ -139,14 +143,14 @@ layout: null
               {%- endif -%}
             </div>
             {%- if c.city != "" and c.city %}
-            <div class="place">{{ c.city | escape }}{% if c.country != "" and c.country %}<br><span data-es="{{ c.country | escape }}" data-en="{{ country_en | escape }}">{{ c.country | escape }}</span>{% endif %}</div>
+            <div class="place">{{ c.city | escape }}{% if c.country != "" and c.country %}<br><span data-es="{{ c.country | escape }}" data-en="{{ country_en | escape }}">{{ country_en | escape }}</span>{% endif %}</div>
             {%- endif %}
             <h1 class="name">{{ c.first_name | escape }}<span>{{ c.last_name | escape }}</span></h1>
-            <p class="role"><span data-es="{{ c.title | escape }}" data-en="{{ title_en | escape }}">{{ c.title | escape }}</span>{% if c.company != "" and c.company %}<br><b>{{ c.company | escape }}</b>{% endif %}</p>
+            <p class="role"><span data-es="{{ c.title | escape }}" data-en="{{ title_en | escape }}">{{ title_en | escape }}</span>{% if c.company != "" and c.company %}<br><b>{{ c.company | escape }}</b>{% endif %}</p>
           </section>
-          <section class="face back" aria-label="Código QR" data-aria-es="Código QR" data-aria-en="QR code" aria-hidden="true">
+          <section class="face back" aria-label="QR code" data-aria-es="Código QR" data-aria-en="QR code" aria-hidden="true">
             <div id="qr"></div>
-            <p><span data-es="Escanea para abrir esta tarjeta" data-en="Scan to open this card">Escanea para abrir esta tarjeta</span><small id="qr-url"></small></p>
+            <p><span data-es="Escanea para abrir esta tarjeta" data-en="Scan to open this card">Scan to open this card</span><small id="qr-url"></small></p>
           </section>
         </div>
       </div>
@@ -172,7 +176,7 @@ layout: null
     :root[data-theme=dark] .links svg { color: color-mix(in srgb, var(--accent) 55%, #fff); }
     @media (prefers-color-scheme: dark) { :root:not([data-theme=light]) .links svg { color: color-mix(in srgb, var(--accent) 55%, #fff); } }
     .label { font-size: 13px; color: var(--muted); line-height: 1.3; }
-    .value { font-size: 16px; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+    .value { font-size: 16px; overflow-wrap: anywhere; }
 
     .actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 22px; }
     .actions button { min-height: 48px; border-radius: 12px; border: 1px solid var(--line); background: transparent;
@@ -193,43 +197,49 @@ layout: null
   <main class="sheet">
     <div class="wrap">
       {%- if c.bio != "" and c.bio %}
-      <p class="bio" data-es="{{ c.bio | escape }}" data-en="{{ bio_en | escape }}">{{ c.bio | escape }}</p>
+      <p class="bio" data-es="{{ c.bio | escape }}" data-en="{{ bio_en | escape }}">{{ bio_en | escape }}</p>
       {%- endif %}
 
-      <a class="save" id="save" href="contact-es.vcf" data-href-es="contact-es.vcf" data-href-en="contact-en.vcf">
+      <a class="save" id="save" href="contact-en.vcf" data-href-es="contact-es.vcf" data-href-en="contact-en.vcf">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/></svg>
-        <span data-es="Guardar contacto" data-en="Save contact">Guardar contacto</span>
+        <span data-es="Guardar contacto" data-en="Save contact">Save contact</span>
       </a>
 
       <ul class="links">
         {%- if c.phone != "" and c.phone %}
         <li><a href="tel:{{ c.phone | remove: ' ' }}">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>
-          <span class="label" data-es="Llamar" data-en="Call">Llamar</span><span class="value">{{ c.phone | escape }}</span>
+          <span class="label" data-es="Llamar" data-en="Call">Call</span><span class="value">{{ c.phone | escape }}</span>
         </a></li>
         {%- endif %}
         {%- if c.whatsapp != "" and c.whatsapp %}
         <li><a href="https://wa.me/{{ c.whatsapp | remove: '+' | remove: ' ' | remove: '-' | remove: '(' | remove: ')' }}" target="_blank" rel="noopener">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 21l2.1-5.6A8.4 8.4 0 1 1 21 11.5z"/></svg>
-          <span class="label" data-es="Escribir por WhatsApp" data-en="Message on WhatsApp">Escribir por WhatsApp</span><span class="value">{{ c.whatsapp | escape }}</span>
+          <span class="label" data-es="Escribir por WhatsApp" data-en="Message on WhatsApp">Message on WhatsApp</span><span class="value">{{ c.whatsapp | escape }}</span>
         </a></li>
         {%- endif %}
         {%- if c.email != "" and c.email %}
         <li><a href="mailto:{{ c.email }}">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
-          <span class="label" data-es="Enviar email" data-en="Send email">Enviar email</span><span class="value">{{ c.email | escape }}</span>
+          <span class="label" data-es="Enviar email" data-en="Send email">Send email</span><span class="value">{{ c.email | escape }}</span>
         </a></li>
         {%- endif %}
         {%- if website != "" %}
         <li><a href="{{ website }}" target="_blank" rel="noopener">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 0 20M12 2a15.3 15.3 0 0 0 0 20"/></svg>
-          <span class="label" data-es="Web" data-en="Website">Web</span><span class="value">{{ website | remove: 'https://' | remove: 'http://' | remove: 'www.' | append: '#' | replace: '/#', '' | remove: '#' | escape }}</span>
+          <span class="label" data-es="Web" data-en="Website">Website</span><span class="value">{{ website | remove: 'https://' | remove: 'http://' | remove: 'www.' | append: '#' | replace: '/#', '' | remove: '#' | escape }}</span>
         </a></li>
         {%- endif %}
         {%- if linkedin != "" %}
         <li><a href="{{ linkedin }}" target="_blank" rel="noopener">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
           <span class="label">LinkedIn</span><span class="value">{{ linkedin | remove: 'https://' | remove: 'http://' | remove: 'www.' | append: '#' | replace: '/#', '' | remove: '#' | escape }}</span>
+        </a></li>
+        {%- endif %}
+        {%- if instagram != "" %}
+        <li><a href="{{ instagram }}" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.6" cy="6.4" r=".6" fill="currentColor"/></svg>
+          <span class="label">Instagram</span><span class="value">@{{ instagram_user | escape }}</span>
         </a></li>
         {%- endif %}
         {%- if github != "" %}
@@ -241,19 +251,19 @@ layout: null
         {%- if c.city != "" and c.city %}
         <li><a href="{{ map_url | escape }}" target="_blank" rel="noopener">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-          <span class="label" data-es="Ver en el mapa" data-en="View on map">Ver en el mapa</span><span class="value">{{ c.city | escape }}{% if c.country != "" and c.country %}, <span data-es="{{ c.country | escape }}" data-en="{{ country_en | escape }}">{{ c.country | escape }}</span>{% endif %}</span>
+          <span class="label" data-es="Ver en el mapa" data-en="View on map">View on map</span><span class="value">{{ c.city | escape }}{% if c.country != "" and c.country %}, <span data-es="{{ c.country | escape }}" data-en="{{ country_en | escape }}">{{ country_en | escape }}</span>{% endif %}</span>
         </a></li>
         {%- endif %}
       </ul>
 
       <div class="actions">
-        <button type="button" id="btn-qr" aria-pressed="false">Mostrar QR</button>
-        <button type="button" id="btn-share" data-es="Compartir enlace" data-en="Share link">Compartir enlace</button>
+        <button type="button" id="btn-qr" aria-pressed="false">Show QR</button>
+        <button type="button" id="btn-share" data-es="Compartir enlace" data-en="Share link">Share link</button>
       </div>
       <div class="downloads" id="downloads" data-name="{{ full_name | escape }}">
-        <span data-es="Descargar QR" data-en="Download QR">Descargar QR</span>
-        <button type="button" id="qr-svg" aria-label="Descargar QR en SVG" data-aria-es="Descargar QR en SVG" data-aria-en="Download QR as SVG">SVG</button>
-        <button type="button" id="qr-png" aria-label="Descargar QR en PNG" data-aria-es="Descargar QR en PNG" data-aria-en="Download QR as PNG">PNG</button>
+        <span data-es="Descargar QR" data-en="Download QR">Download QR</span>
+        <button type="button" id="qr-svg" aria-label="Download QR as SVG" data-aria-es="Descargar QR en SVG" data-aria-en="Download QR as SVG">SVG</button>
+        <button type="button" id="qr-png" aria-label="Download QR as PNG" data-aria-es="Descargar QR en PNG" data-aria-en="Download QR as PNG">PNG</button>
       </div>
     </div>
   </main>
@@ -273,15 +283,14 @@ layout: null
     const url = location.origin + location.pathname.replace(/index\.html$/, "");
     const $ = (id) => document.getElementById(id);
     const card = $("flip"), btnQR = $("btn-qr"), back = card.querySelector(".back"), front = card.querySelector(".front");
-    let qr = null, lang = "es";
+    let qr = null, lang = "en";
 
-    // Initial language: ?lang=en|es, otherwise the visitor's earlier choice, otherwise the phone's language.
+    // Initial language: ?lang=en|es, otherwise the visitor's earlier choice, otherwise English.
     const pickLang = () => {
       const param = new URLSearchParams(location.search).get("lang");
       if (param === "es" || param === "en") return param;
       try { const saved = localStorage.getItem("lang"); if (saved === "es" || saved === "en") return saved; } catch (e) {}
-      const nav = (navigator.languages && navigator.languages[0]) || navigator.language || "es";
-      return nav.toLowerCase().startsWith("es") ? "es" : "en";
+      return "en";
     };
 
     const applyLang = (l) => {
@@ -328,7 +337,18 @@ layout: null
       if (isBack) { fontReady(); loadMulish().catch(() => {}); }
     };
     btnQR.addEventListener("click", toggleFlip);
-    card.addEventListener("click", toggleFlip);
+    // A click or tap anywhere on the card flips it, but selecting text does not:
+    // dragging or double-clicking selects (to copy), and a single click flips.
+    let pointerType = "mouse", downX = 0, downY = 0, flipTimer = 0;
+    const hasSelection = () => { const sel = window.getSelection(); return !!sel && !sel.isCollapsed && sel.toString().trim() !== ""; };
+    card.addEventListener("pointerdown", (e) => { pointerType = e.pointerType || "mouse"; downX = e.clientX; downY = e.clientY; });
+    card.addEventListener("click", (e) => {
+      if (hasSelection() || Math.hypot(e.clientX - downX, e.clientY - downY) > 4) return;   // text was selected / dragged
+      if (pointerType !== "mouse") return toggleFlip();                                    // touch: flip right away
+      clearTimeout(flipTimer);
+      if (e.detail > 1) return;                                                             // double click: selecting a word
+      flipTimer = setTimeout(() => { if (!hasSelection()) toggleFlip(); }, 250);            // wait to tell a click from a double click
+    });
 
     $("btn-share").addEventListener("click", () => {
       if (navigator.share) {
