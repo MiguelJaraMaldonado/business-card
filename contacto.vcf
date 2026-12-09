@@ -1,0 +1,37 @@
+---
+layout: null
+---
+{%- assign c = site.data.contacto -%}
+BEGIN:VCARD
+VERSION:3.0
+N:{{ c.apellidos | replace: ',', '\,' | replace: ';', '\;' }};{{ c.nombre | replace: ',', '\,' | replace: ';', '\;' }};;;
+FN:{{ c.nombre | append: ' ' | append: c.apellidos | strip | replace: ',', '\,' | replace: ';', '\;' }}
+{%- if c.empresa != "" and c.empresa %}
+ORG:{{ c.empresa | replace: ',', '\,' | replace: ';', '\;' }}
+{%- endif %}
+{%- if c.cargo != "" and c.cargo %}
+TITLE:{{ c.cargo | replace: ',', '\,' | replace: ';', '\;' }}
+{%- endif %}
+{%- if c.telefono != "" and c.telefono %}
+TEL;TYPE=CELL,VOICE:{{ c.telefono }}
+{%- endif %}
+{%- if c.email != "" and c.email %}
+EMAIL;TYPE=INTERNET,WORK:{{ c.email }}
+{%- endif %}
+{%- if c.web != "" and c.web %}
+URL:{{ c.web }}
+{%- endif %}
+{%- if c.linkedin != "" and c.linkedin %}
+URL;TYPE=LinkedIn:{{ c.linkedin }}
+X-SOCIALPROFILE;TYPE=linkedin:{{ c.linkedin }}
+{%- endif %}
+{%- if c.github != "" and c.github %}
+URL;TYPE=GitHub:{{ c.github }}
+{%- endif %}
+{%- if c.ciudad != "" and c.ciudad %}
+ADR;TYPE=WORK:;;;{{ c.ciudad | replace: ',', '\,' | replace: ';', '\;' }};;;{{ c.pais | replace: ',', '\,' | replace: ';', '\;' }}
+{%- endif %}
+{%- if c.bio != "" and c.bio %}
+NOTE:{{ c.bio | replace: ',', '\,' | replace: ';', '\;' }}
+{%- endif %}
+END:VCARD

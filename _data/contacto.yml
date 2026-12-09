@@ -1,0 +1,28 @@
+# ─────────────────────────────────────────────────────────────
+#  TUS DATOS — este es el único archivo que tienes que editar.
+#  Al guardar el cambio en GitHub, la página y el contacto
+#  descargable (.vcf) se actualizan solos en 1–2 minutos.
+#  El QR no cambia nunca.
+#
+#  Deja un campo vacío ("") para ocultarlo.
+# ─────────────────────────────────────────────────────────────
+
+nombre: "Nombre"
+apellidos: "Apellido Apellido"
+cargo: "Tu cargo"
+empresa: "Tu empresa"
+bio: "Una línea sobre lo que haces."
+
+telefono: "+00 000 000 000"      # con prefijo internacional
+whatsapp: "+00 000 000 000"      # mismo número u otro; "" para ocultar
+email: "tu.correo@ejemplo.com"
+
+web: "https://www.ejemplo.com"
+linkedin: "https://www.linkedin.com/in/tu-usuario"
+github: ""                       # p. ej. "https://github.com/tu-usuario"
+
+ciudad: "Ciudad"
+pais: "País"
+
+foto: ""                         # p. ej. "foto.jpg" (súbela a la raíz del repo, cuadrada)
+color: "#2340d9"                 # color de acento (mejor oscuro: lleva texto blanco encima)
