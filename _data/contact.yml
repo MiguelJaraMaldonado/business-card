@@ -1,7 +1,7 @@
 # @Author: Miguel Jara Maldonado
 # @Date:   2026-12-08
 # @Last Modified by:   Miguel Jara Maldonado
-# @Last Modified time: 2026-12-08
+# @Last Modified time: 2026-12-09
 # ─────────────────────────────────────────────────────────────
 #  YOUR DETAILS — this is the only file you need to edit.
 #  When you commit a change on GitHub, the page and the
@@ -38,5 +38,5 @@ country_en: "Mexico"
 map_url: "https://maps.app.goo.gl/znBZFfJsECftYfyM8"    # Google Maps link to your office (Share → Copy link)
 
 photo: "picture.png"             # file name of a square image inside assets/; "" = show your initials
-logo: "logo.svg"                 # company logo inside assets/ (logo.svg is a placeholder); "" to hide
+logo: "logo.png"                 # company logo inside assets/ (logo.svg is a placeholder); "" to hide
 color: "#2340d9"                 # accent color (dark works best: white text goes on top)
