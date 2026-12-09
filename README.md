@@ -1,35 +1,54 @@
-# Tarjeta de presentación digital (GitHub Pages)
+# 🪪 Digital business card
 
-## Archivos
+A bilingual (Spanish / English) business card hosted on GitHub Pages.
+It flips over to show a QR code, saves your contact to the phone in one tap,
+and updates itself whenever you edit one data file. The link and the QR code never change.
 
-| Archivo | Para qué sirve | ¿Tocarlo? |
-|---|---|---|
-| `_data/contacto.yml` | Tus datos (nombre, teléfono, email, redes, color, foto) | **Sí, es el único** |
-| `index.html` | La página de la tarjeta | No |
-| `contacto.vcf` | El botón «Guardar contacto» (se rellena solo con tus datos) | No |
-| `qrcode.js` | Genera el QR dentro de la página (MIT, Kazuhiko Arase) | No |
-| `_config.yml` | Configuración mínima de Jekyll | No |
-| `foto.jpg` | Opcional: tu foto cuadrada | Si quieres |
+## 📁 Folder structure
 
-## Publicar (una sola vez)
+```
+business-card/
+├── _config.yml        Jekyll settings
+├── _data/
+│   └── contact.yml    Your details — the only file you edit
+├── assets/
+│   ├── fonts/
+│   │   ├── mulish-latin-700-normal.woff   Mulish, for the name under the downloaded QR
+│   │   └── OFL.txt                        Font license (SIL Open Font License)
+│   └── picture.png    Your photo (square)
+├── index.html         The card page
+├── contact-es.vcf     Spanish contact ("Guardar contacto")
+├── contact-en.vcf     English contact ("Save contact")
+├── qrcode.js          QR code generator (MIT, Kazuhiko Arase)
+└── README.md          This file
+```
 
-1. En GitHub: **New repository** → nombre, p. ej. `tarjeta` → **Public** → Create.
-2. **Add file → Upload files** → arrastra todo el contenido de esta carpeta
-   (incluida la carpeta `_data`) → Commit.
-3. **Settings → Pages → Build and deployment**: Source = *Deploy from a branch*,
-   Branch = `main` / `(root)` → Save.
-4. En 1–2 minutos estará en `https://TU-USUARIO.github.io/tarjeta/`.
-5. Abre la tarjeta → **Mostrar QR** → descarga el **SVG** (para imprenta) o el **PNG**.
+`index.html`, `contact-es.vcf` and `contact-en.vcf` are templates: GitHub Pages fills them in
+from `_data/contact.yml` every time you push, so you never edit them by hand.
 
-> Si llamas al repositorio `TU-USUARIO.github.io`, la URL será la raíz:
-> `https://TU-USUARIO.github.io/`.
+## 🛠️ Setup
 
-## Actualizar los datos
+1. **Your details** — open `_data/contact.yml` and fill in your name, title, phone, email and links.
+   Leave a field empty (`""`) to hide it.
+2. **Languages** — base fields are Spanish; `title_en`, `bio_en` and `country_en` are English.
+   Empty `_en` fields fall back to Spanish. The card opens in the language of the visitor's phone,
+   the ES/EN switch changes it, and `?lang=en` or `?lang=es` in the link forces one.
+3. **Photo** — put a square image inside `assets/` and set `photo: "picture.png"` (its file name).
+   Use `photo: ""` to show your initials instead.
+4. **Map** — in Google Maps open your office → **Share → Copy link**, and paste it in `map_url`.
+   The card still shows only city and country, but "View on map" opens that exact spot.
+5. **Color** — change `color` to any dark-enough hex color (white text sits on top of it).
 
-Abre `_data/contacto.yml` en GitHub → icono del lápiz → cambia lo que quieras → Commit.
-La página y el contacto descargable se actualizan solos; **el QR y el enlace no cambian**.
+## 🚀 Deploy
 
-## Para que el enlace no cambie nunca
+1. **Push** your changes to `main` (or edit files directly on github.com and commit).
+2. **First time only:** in the repository go to **Settings → Pages → Build and deployment**,
+   choose *Deploy from a branch*, branch `main`, folder `/ (root)`, and save.
+3. **Wait 1–2 minutes** — progress shows in the **Actions** tab ("pages build and deployment").
+4. **Open** `https://YOUR-USER.github.io/business-card/`.
+5. **Get the QR code** — tap the card or **Show QR**, then under **Download QR** pick **SVG** (for print) or **PNG**.
+   Both include your name centered below the code, in Mulish.
 
-- No renombres el repositorio ni tu usuario de GitHub.
-- No borres el repositorio ni lo pases a privado (en cuentas gratuitas, Pages solo funciona con repos públicos).
+> **Keep the link stable:** don't rename the repository or your GitHub user, and keep the repository
+> public (on free accounts, Pages only works with public repositories). Every later edit to
+> `_data/contact.yml` goes live on the same link, so printed QR codes keep working.

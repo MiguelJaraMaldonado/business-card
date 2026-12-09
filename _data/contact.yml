@@ -1,28 +1,40 @@
+# @Author: Miguel Jara Maldonado
+# @Date:   2026-12-08
+# @Last Modified by:   Miguel Jara Maldonado
+# @Last Modified time: 2026-12-08
 # ─────────────────────────────────────────────────────────────
-#  TUS DATOS — este es el único archivo que tienes que editar.
-#  Al guardar el cambio en GitHub, la página y el contacto
-#  descargable (.vcf) se actualizan solos en 1–2 minutos.
-#  El QR no cambia nunca.
+#  YOUR DETAILS — this is the only file you need to edit.
+#  When you commit a change on GitHub, the page and the
+#  downloadable contacts (.vcf) update by themselves in 1–2 min.
+#  The QR code never changes.
 #
-#  Deja un campo vacío ("") para ocultarlo.
+#  Leave a field empty ("") to hide it.
+#  Base fields are the Spanish version; fields ending in _en
+#  are the English version. Empty _en fields fall back to Spanish.
 # ─────────────────────────────────────────────────────────────
 
-nombre: "Miguel"
-apellidos: "Jara Maldonado"
-cargo: "Head of AI"
-empresa: "abat NA"
-bio: "Responsible for the AI adoption and development in abat Mexico."
+first_name: "Miguel"
+last_name: "Jara Maldonado"
+company: "abat NA"
 
-telefono: "+52 22 24 47 64 57"      # con prefijo internacional
-whatsapp: ""      # mismo número u otro; "" para ocultar
+title: "Head of AI"
+title_en: "Head of AI"
+
+bio: "Responsable de la adopción y el desarrollo de la IA en abat México."
+bio_en: "Responsible for AI adoption and development at abat Mexico."
+
+phone: "+52 22 24 47 64 57"      # with international prefix
+whatsapp: ""                     # same number or another one; "" to hide
 email: "xmij@abatgroup.de"
 
-web: "https://sites.google.com/view/miguel-jara-maldonado/home"
-linkedin: "www.linkedin.com/in/miguel-jara-maldonado-9139a5ab"
-github: ""                       # p. ej. "https://github.com/tu-usuario"
+website: "https://sites.google.com/view/miguel-jara-maldonado/home"
+linkedin: "https://www.linkedin.com/in/miguel-jara-maldonado-9139a5ab"
+github: ""                       # e.g. "https://github.com/your-user"
 
-ciudad: "Puebla"
-pais: "Mexico"
+city: "Puebla"
+country: "México"
+country_en: "Mexico"
+map_url: "https://maps.app.goo.gl/znBZFfJsECftYfyM8"    # Google Maps link to your office (Share → Copy link)
 
-foto: ""                         # p. ej. "foto.jpg" (súbela a la raíz del repo, cuadrada)
-color: "#2340d9"                 # color de acento (mejor oscuro: lleva texto blanco encima)
+photo: "picture.png"             # file name of a square image inside assets/; "" = show your initials
+color: "#2340d9"                 # accent color (dark works best: white text goes on top)

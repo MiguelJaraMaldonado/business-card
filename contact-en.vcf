@@ -1,0 +1,47 @@
+---
+layout: null
+---
+{%- comment -%} Downloadable contact (English). Filled in automatically from _data/contact.yml. {%- endcomment -%}
+{%- assign c = site.data.contact -%}
+{%- assign title = c.title_en | default: c.title -%}
+{%- assign note = c.bio_en | default: c.bio -%}
+{%- assign country = c.country_en | default: c.country -%}
+{%- assign website = c.website | default: "" -%}
+{%- if website != "" -%}{%- unless website contains "://" -%}{%- assign website = "https://" | append: website -%}{%- endunless -%}{%- endif -%}
+{%- assign linkedin = c.linkedin | default: "" -%}
+{%- if linkedin != "" -%}{%- unless linkedin contains "://" -%}{%- assign linkedin = "https://" | append: linkedin -%}{%- endunless -%}{%- endif -%}
+{%- assign github = c.github | default: "" -%}
+{%- if github != "" -%}{%- unless github contains "://" -%}{%- assign github = "https://" | append: github -%}{%- endunless -%}{%- endif -%}
+BEGIN:VCARD
+VERSION:3.0
+N:{{ c.last_name | replace: ',', '\,' | replace: ';', '\;' }};{{ c.first_name | replace: ',', '\,' | replace: ';', '\;' }};;;
+FN:{{ c.first_name | append: ' ' | append: c.last_name | strip | replace: ',', '\,' | replace: ';', '\;' }}
+{%- if c.company != "" and c.company %}
+ORG:{{ c.company | replace: ',', '\,' | replace: ';', '\;' }}
+{%- endif %}
+{%- if title != "" and title %}
+TITLE:{{ title | replace: ',', '\,' | replace: ';', '\;' }}
+{%- endif %}
+{%- if c.phone != "" and c.phone %}
+TEL;TYPE=CELL,VOICE:{{ c.phone }}
+{%- endif %}
+{%- if c.email != "" and c.email %}
+EMAIL;TYPE=INTERNET,WORK:{{ c.email }}
+{%- endif %}
+{%- if website != "" %}
+URL:{{ website }}
+{%- endif %}
+{%- if linkedin != "" %}
+URL;TYPE=LinkedIn:{{ linkedin }}
+X-SOCIALPROFILE;TYPE=linkedin:{{ linkedin }}
+{%- endif %}
+{%- if github != "" %}
+URL;TYPE=GitHub:{{ github }}
+{%- endif %}
+{%- if c.city != "" and c.city %}
+ADR;TYPE=WORK:;;;{{ c.city | replace: ',', '\,' | replace: ';', '\;' }};;;{{ country | replace: ',', '\,' | replace: ';', '\;' }}
+{%- endif %}
+{%- if note != "" and note %}
+NOTE:{{ note | replace: ',', '\,' | replace: ';', '\;' }}
+{%- endif %}
+END:VCARD

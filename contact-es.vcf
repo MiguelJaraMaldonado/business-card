@@ -1,37 +1,47 @@
 ---
 layout: null
 ---
-{%- assign c = site.data.contacto -%}
+{%- comment -%} Downloadable contact (Spanish). Filled in automatically from _data/contact.yml. {%- endcomment -%}
+{%- assign c = site.data.contact -%}
+{%- assign title = c.title -%}
+{%- assign note = c.bio -%}
+{%- assign country = c.country -%}
+{%- assign website = c.website | default: "" -%}
+{%- if website != "" -%}{%- unless website contains "://" -%}{%- assign website = "https://" | append: website -%}{%- endunless -%}{%- endif -%}
+{%- assign linkedin = c.linkedin | default: "" -%}
+{%- if linkedin != "" -%}{%- unless linkedin contains "://" -%}{%- assign linkedin = "https://" | append: linkedin -%}{%- endunless -%}{%- endif -%}
+{%- assign github = c.github | default: "" -%}
+{%- if github != "" -%}{%- unless github contains "://" -%}{%- assign github = "https://" | append: github -%}{%- endunless -%}{%- endif -%}
 BEGIN:VCARD
 VERSION:3.0
-N:{{ c.apellidos | replace: ',', '\,' | replace: ';', '\;' }};{{ c.nombre | replace: ',', '\,' | replace: ';', '\;' }};;;
-FN:{{ c.nombre | append: ' ' | append: c.apellidos | strip | replace: ',', '\,' | replace: ';', '\;' }}
-{%- if c.empresa != "" and c.empresa %}
-ORG:{{ c.empresa | replace: ',', '\,' | replace: ';', '\;' }}
+N:{{ c.last_name | replace: ',', '\,' | replace: ';', '\;' }};{{ c.first_name | replace: ',', '\,' | replace: ';', '\;' }};;;
+FN:{{ c.first_name | append: ' ' | append: c.last_name | strip | replace: ',', '\,' | replace: ';', '\;' }}
+{%- if c.company != "" and c.company %}
+ORG:{{ c.company | replace: ',', '\,' | replace: ';', '\;' }}
 {%- endif %}
-{%- if c.cargo != "" and c.cargo %}
-TITLE:{{ c.cargo | replace: ',', '\,' | replace: ';', '\;' }}
+{%- if title != "" and title %}
+TITLE:{{ title | replace: ',', '\,' | replace: ';', '\;' }}
 {%- endif %}
-{%- if c.telefono != "" and c.telefono %}
-TEL;TYPE=CELL,VOICE:{{ c.telefono }}
+{%- if c.phone != "" and c.phone %}
+TEL;TYPE=CELL,VOICE:{{ c.phone }}
 {%- endif %}
 {%- if c.email != "" and c.email %}
 EMAIL;TYPE=INTERNET,WORK:{{ c.email }}
 {%- endif %}
-{%- if c.web != "" and c.web %}
-URL:{{ c.web }}
+{%- if website != "" %}
+URL:{{ website }}
 {%- endif %}
-{%- if c.linkedin != "" and c.linkedin %}
-URL;TYPE=LinkedIn:{{ c.linkedin }}
-X-SOCIALPROFILE;TYPE=linkedin:{{ c.linkedin }}
+{%- if linkedin != "" %}
+URL;TYPE=LinkedIn:{{ linkedin }}
+X-SOCIALPROFILE;TYPE=linkedin:{{ linkedin }}
 {%- endif %}
-{%- if c.github != "" and c.github %}
-URL;TYPE=GitHub:{{ c.github }}
+{%- if github != "" %}
+URL;TYPE=GitHub:{{ github }}
 {%- endif %}
-{%- if c.ciudad != "" and c.ciudad %}
-ADR;TYPE=WORK:;;;{{ c.ciudad | replace: ',', '\,' | replace: ';', '\;' }};;;{{ c.pais | replace: ',', '\,' | replace: ';', '\;' }}
+{%- if c.city != "" and c.city %}
+ADR;TYPE=WORK:;;;{{ c.city | replace: ',', '\,' | replace: ';', '\;' }};;;{{ country | replace: ',', '\,' | replace: ';', '\;' }}
 {%- endif %}
-{%- if c.bio != "" and c.bio %}
-NOTE:{{ c.bio | replace: ',', '\,' | replace: ';', '\;' }}
+{%- if note != "" and note %}
+NOTE:{{ note | replace: ',', '\,' | replace: ';', '\;' }}
 {%- endif %}
 END:VCARD
